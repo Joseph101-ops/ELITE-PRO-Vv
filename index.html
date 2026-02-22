@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ElitePro Tech v1 Official</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: url('background.png') no-repeat center center/cover;
+  color: white;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.7);
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  text-align: center;
+  font-size: 36px;
+}
+
+.section {
+  max-width: 500px;
+  margin: 30px auto;
+  background: rgba(255,255,255,0.1);
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+input, textarea {
+  width: 90%;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 8px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.primary { background: #4CAF50; color: white; }
+.blue { background: #0088cc; color: white; }
+.orange { background: #ff9800; color: white; }
+.red { background: #e91e63; color: white; }
+
+.hidden { display: none; }
+
+.success { color: lightgreen; }
+.error { color: red; }
+
+a { text-decoration: none; }
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1>Welcome to ElitePro Tech v1 Official Website</h1>
+
+<!-- EMAIL SECTION -->
+<div class="section">
+  <h3>Contact Developers</h3>
+  <input type="text" id="email" placeholder="Enter your email">
+  <div id="emailStatus"></div>
+  <button class="primary" onclick="validateEmail()">Enter</button>
+
+  <div id="messageSection" class="hidden">
+    <textarea id="message" rows="4" placeholder="Write message to developers..."></textarea>
+    <button class="blue" onclick="sendEmail()">Send Email</button>
+  </div>
+</div>
+
+<!-- LINKS SECTION -->
+<div class="section">
+  <h3>Quick Access</h3>
+
+  <a href="https://eliteprotech.zone.id/session">
+    <button class="orange">Link Device</button>
+  </a>
+
+  <a href="https://t.me/yourtelegramchannel">
+    <button class="blue">Join Telegram Channel</button>
+  </a>
+
+  <a href="https://chat.whatsapp.com/yourwhatsapplink">
+    <button class="green">Join WhatsApp Channel</button>
+  </a>
+
+  <a href="https://eliteprotech-bot-hosting.zone.id">
+    <button class="red">Hard to Deploy? Sign Up Here</button>
+  </a>
+
+</div>
+
+</div>
+
+<script>
+
+function validateEmail() {
+  const email = document.getElementById("email").value;
+  const status = document.getElementById("emailStatus");
+  const messageSection = document.getElementById("messageSection");
+
+  const pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+  if (email.match(pattern)) {
+    status.innerHTML = "<span class='success'>Valid Email ✅</span>";
+    messageSection.classList.remove("hidden");
+  } else {
+    status.innerHTML = "<span class='error'>Incorrect Email ❌</span>";
+    messageSection.classList.add("hidden");
+  }
+}
+
+function sendEmail() {
+  const email = document.getElementById("email").value;
+  const message = document.getElementById("message").value;
+
+  const mailto = `mailto:ufuomapraise15@gmail.com?subject=EliteProTech Message&body=Sender Email: ${email}%0D%0A%0D%0A${message}`;
+  
+  alert("Email Ready to Send ✅");
+  window.location.href = mailto;
+}
+
+</script>
+
+</body>
+</html>
